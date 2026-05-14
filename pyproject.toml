@@ -1,0 +1,38 @@
+[build-system]
+requires = ["scikit-build-core>=0.10"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "py-fast-align"
+version = "1.0.0"
+description = "Fast unsupervised word aligner (fast_align and atools command-line tools)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Chris Dyer" }, { name = "Victor Chahuneau" }, { name = "Noah A. Smith" }]
+
+[project.scripts]
+force-align = "fast_align.force_align:main"
+
+[project.urls]
+Homepage = "https://github.com/pekoli/py-fast-align"
+
+[tool.scikit-build]
+minimum-version = "0.10"
+cmake.version = ">=3.15"
+wheel.packages = ["python/fast_align"]
+# Native code is only in the bundled CLI binaries, not in a CPython extension module.
+wheel.py-api = "py3"
+
+[tool.cibuildwheel]
+# One CPython version per platform is enough: wheels are py3-none (see wheel.py-api above).
+build = "cp312-*"
+skip = ["*-win32", "*-win_amd64", "*-win_arm64", "pp*"]
+
+[tool.cibuildwheel.linux]
+manylinux-x86_64-image = "manylinux2014"
+manylinux-i686-image = "manylinux2014"
+manylinux-aarch64-image = "manylinux2014"
+
+[tool.cibuildwheel.macos]
+archs = ["x86_64", "arm64"]

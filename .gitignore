@@ -1,0 +1,18 @@
+# Compiled Object files
+*.slo
+*.lo
+*.o
+# Built executables from in-tree CMake builds (not the fast_align/ Python package)
+/fast_align
+/atools
+Makefile
+build/
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
